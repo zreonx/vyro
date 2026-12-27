@@ -1,0 +1,86 @@
+name: Android APK Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Live API Base URL for immediate testing debug APK'
+        required: false
+        default: 'https://vyro.zreon.space/'
+      release_tag:
+        description: 'Optional tag name to publish a GitHub Release (e.g. v1.0.1)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Android unit tests
+        working-directory: vyro-android
+        run: bash ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Build APKs
+        working-directory: vyro-android
+        run: |
+          mkdir -p ../dist
+          LIVE_URL="${{ inputs.api_base_url || 'https://apparel-adjustable-possession-reg.trycloudflare.com/' }}"
+          TAG="${{ github.ref_name }}"
+          if [ -z "$TAG" ] || [ "$TAG" = "main" ]; then
+            TAG="${{ inputs.release_tag || 'v1.0.0' }}"
+          fi
+
+          echo "Building live-tunnel debug APK targeting $LIVE_URL"
+          bash ./gradlew :app:assembleDebug -PvyroApiBaseUrl="$LIVE_URL" --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "../dist/vyro-${TAG}-debug-live-tunnel.apk"
+
+          echo "Building zreon.space debug APK"
+          bash ./gradlew :app:assembleDebug -PvyroApiBaseUrl="https://vyro.zreon.space/" --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "../dist/vyro-${TAG}-debug-zreon-space.apk"
+
+          echo "Building zreon.space release APK (R8 minified)"
+          bash ./gradlew :app:assembleRelease -PvyroApiBaseUrl="https://vyro.zreon.space/" --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "../dist/vyro-${TAG}-release-zreon-space.apk"
+
+          ls -lh ../dist
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vyro-android-apks
+          path: dist/*.apk
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          name: VYRO ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          files: dist/*.apk
+          body: |
+            ## VYRO Android APKs
+
+            - **`*-debug-live-tunnel.apk`** — Install this on your Android phone to test **immediately** against the live HostPilot Cloudflare HTTPS tunnel (`https://apparel-adjustable-possession-reg.trycloudflare.com/`).
+            - **`*-debug-zreon-space.apk`** — Debug build targeting `https://vyro.zreon.space/` (ready once Cloudflare Named Tunnel DNS is linked in HostPilot).
+            - **`*-release-zreon-space.apk`** — R8-minified release build targeting `https://vyro.zreon.space/` (debug-signed for testing).
+
+            > Note: Enable "Install unknown apps" on your Android device to sideload the APK.

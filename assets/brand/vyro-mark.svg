@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VYRO logo mark">
+  <defs>
+    <linearGradient id="playGradient" x1="18%" y1="10%" x2="78%" y2="92%">
+      <stop offset="0%" stop-color="#FF6747"/>
+      <stop offset="28%" stop-color="#FB5B4C"/>
+      <stop offset="65%" stop-color="#F84649"/>
+      <stop offset="100%" stop-color="#FA2F43"/>
+    </linearGradient>
+    <linearGradient id="foldGradient" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#D90B32"/>
+      <stop offset="55%" stop-color="#EC1139"/>
+      <stop offset="100%" stop-color="#C8092E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tucked lower crimson under-wing -->
+  <path fill="url(#foldGradient)" d="M132 258 L132 346 C132 418 192 444 250 410 L322 366 L182 284 Z"/>
+
+  <!-- Subtle fold shadow -->
+  <path fill="#000000" fill-opacity="0.28" d="M132 262 C142 326 192 378 268 386 L306 374 L216 322 Z"/>
+
+  <!-- Upper rounded hollow play triangle ring -->
+  <path fill="url(#playGradient)" fill-rule="evenodd"
+        d="M232 98 C176 66 132 96 132 158 L132 270 C132 338 186 388 256 372 C280 366 306 352 332 336 L396 294 C446 262 446 206 396 174 Z
+           M210 184 C210 168 226 159 240 167 L324 220 C338 228 338 248 324 256 L240 309 C226 317 210 308 210 292 Z"/>
+</svg>

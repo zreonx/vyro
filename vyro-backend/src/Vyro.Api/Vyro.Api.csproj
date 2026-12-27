@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\building-blocks\Vyro.BuildingBlocks.Abstractions\Vyro.BuildingBlocks.Abstractions.csproj" />
+    <ProjectReference Include="..\..\building-blocks\Vyro.BuildingBlocks.Observability\Vyro.BuildingBlocks.Observability.csproj" />
+    <ProjectReference Include="..\..\building-blocks\Vyro.BuildingBlocks.Persistence\Vyro.BuildingBlocks.Persistence.csproj" />
+    <ProjectReference Include="..\..\building-blocks\Vyro.BuildingBlocks.Security\Vyro.BuildingBlocks.Security.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Identity\Vyro.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Channels\Vyro.Modules.Channels.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Videos\Vyro.Modules.Videos.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Uploads\Vyro.Modules.Uploads.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Engagement\Vyro.Modules.Engagement.csproj" />
+    <ProjectReference Include="..\Vyro.Modules.Moderation\Vyro.Modules.Moderation.csproj" />
+  </ItemGroup>
+</Project>

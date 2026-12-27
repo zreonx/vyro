@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Centered safely inside the 66dp adaptive icon safe zone (21..87) -->
+    <group
+        android:scaleX="0.14"
+        android:scaleY="0.14"
+        android:translateX="18.16"
+        android:translateY="18.16">
+
+        <!-- Tucked lower crimson under-wing (#EC1139) -->
+        <path
+            android:pathData="M132,258 L132,346 C132,418 192,444 250,410 L322,366 L182,284 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="160"
+                    android:startY="270"
+                    android:endX="280"
+                    android:endY="420">
+                    <item android:offset="0" android:color="#D90B32" />
+                    <item android:offset="0.55" android:color="#EC1139" />
+                    <item android:offset="1" android:color="#C8092E" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Subtle fold shadow separating front ring from tucked lower curve -->
+        <path
+            android:fillColor="#47000000"
+            android:pathData="M132,262 C142,326 192,378 268,386 L306,374 L216,322 Z" />
+
+        <!-- Upper rounded hollow play triangle ring (#FF6747 -> #FB5B4C -> #F84649 -> #FA2F43) -->
+        <path
+            android:fillType="evenOdd"
+            android:pathData="M232,98 C176,66 132,96 132,158 L132,270 C132,338 186,388 256,372 C280,366 306,352 332,336 L396,294 C446,262 446,206 396,174 Z M210,184 C210,168 226,159 240,167 L324,220 C338,228 338,248 324,256 L240,309 C226,317 210,308 210,292 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="160"
+                    android:startY="100"
+                    android:endX="390"
+                    android:endY="360">
+                    <item android:offset="0" android:color="#FF6747" />
+                    <item android:offset="0.28" android:color="#FB5B4C" />
+                    <item android:offset="0.65" android:color="#F84649" />
+                    <item android:offset="1" android:color="#FA2F43" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

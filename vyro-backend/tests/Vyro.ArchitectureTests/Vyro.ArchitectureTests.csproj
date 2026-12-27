@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vyro.Modules.Identity\Vyro.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Vyro.Modules.Channels\Vyro.Modules.Channels.csproj" />
+    <ProjectReference Include="..\..\src\Vyro.Modules.Videos\Vyro.Modules.Videos.csproj" />
+    <ProjectReference Include="..\..\src\Vyro.Modules.Uploads\Vyro.Modules.Uploads.csproj" />
+    <ProjectReference Include="..\..\src\Vyro.Modules.Engagement\Vyro.Modules.Engagement.csproj" />
+    <ProjectReference Include="..\..\src\Vyro.Modules.Moderation\Vyro.Modules.Moderation.csproj" />
+  </ItemGroup>
+</Project>

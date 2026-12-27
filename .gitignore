@@ -1,0 +1,47 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# Android / Gradle
+vyro-android/local.properties
+vyro-android/.gradle/
+vyro-android/**/build/
+vyro-android/captures/
+vyro-android/.externalNativeBuild/
+vyro-android/.cxx/
+*.apk
+*.aab
+*.dex
+*.ap_
+
+# .NET
+vyro-backend/**/bin/
+vyro-backend/**/obj/
+vyro-backend/.vs/
+vyro-backend/**/*.user
+vyro-backend/**/*.suo
+vyro-backend/**/*.userosscache
+vyro-backend/**/*.sln.docstates
+vyro-backend/TestResults/
+vyro-backend/publish/
+
+# Logs & Temp
+*.log
+logs/
+tmp/
+temp/
